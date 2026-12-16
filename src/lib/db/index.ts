@@ -9,7 +9,7 @@ function client() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL is not set");
   // prepare: false so it works through Supabase's transaction pooler.
-  return postgres(url, { prepare: false, max: 5 });
+  return postgres(url, { prepare: false, max: 5, connect_timeout: 10, idle_timeout: 20 });
 }
 
 const sql = globalForDb.sql ?? client();
