@@ -41,3 +41,5 @@ CREATE POLICY "app_user_all" ON "activity" TO app_user USING (true) WITH CHECK (
 GRANT SELECT, INSERT, UPDATE, DELETE ON "proposal_views" TO app_user;--> statement-breakpoint
 ALTER TABLE "proposal_views" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE POLICY "app_user_all" ON "proposal_views" TO app_user USING (true) WITH CHECK (true);
+--> statement-breakpoint
+DO $$ BEGIN IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon, authenticated; END IF; END $$;
