@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireMember } from "@/lib/auth/session";
-import { getSettings } from "@/lib/data";
 import { signOut } from "@/app/actions";
+import { DualBrand } from "@/components/dual-brand";
 
 const NAV = [
   { href: "/", label: "Leads" },
@@ -12,13 +12,12 @@ const NAV = [
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const me = await requireMember();
-  const s = await getSettings();
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-10 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-6 px-6 py-3">
-          <Link href="/" className="text-sm font-semibold">
-            {s.partnerName} <span className="font-normal text-muted">proposals</span>
+          <Link href="/" aria-label="Proposals home">
+            <DualBrand />
           </Link>
           <nav className="flex gap-1 text-sm">
             {NAV.map((n) => (
